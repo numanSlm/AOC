@@ -1,7 +1,5 @@
 
-from pathlib import Path
-
-file_path = Path(__file__).resolve().parent.parent / "Data" / "Day1.txt"
+file_path = "Data/Day1.txt"
 
 with open(file_path) as f:
     data = [int(x) for x in f.read().splitlines()]
@@ -14,11 +12,12 @@ for id in data:
         counts[id] = 0
     counts[id] += 1
 
-bottom_3 = sorted(counts, key=counts.get)[:3]
+# sort by frequency and grab the top 3
+top_3 = sorted(counts, key=counts.get, reverse=True)[:3]
 
 # multiply them
 ans = 1
-for id in bottom_3:
+for id in top_3:
     ans *= id
 
 print(ans)
